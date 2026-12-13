@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'none'; img-src data: blob: 'self'; media-src blob:; base-uri 'none'; form-action 'none'"
+    />
+    <meta
+      name="description"
+      content="Rank weekly UTC meeting slots across daylight-saving changes and export a finite calendar of reviewed occurrences."
+    />
+    <title>Weekweft · Team scheduling</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="core.js"></script>
+    <script defer src="common.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="brand">
+          <svg aria-hidden="true" viewBox="0 0 36 36">
+            <rect width="36" height="36" rx="10" fill="var(--accent)" />
+            <path
+              fill="none"
+              stroke="var(--on)"
+              stroke-width="2.6"
+              d="M8 11h20v17H8z M13 7v8M23 7v8M8 17h20M13 22h5"
+            /></svg
+          >Weekweft
+        </div>
+        <small>Team scheduling &nbsp; / &nbsp; 1.0</small>
+      </header>
+      <div class="hero">
+        <h1>Find a time that lasts.</h1>
+        <p>
+          Compare a whole run of weekly meetings across time zones. See who
+          falls outside work hours before you send a calendar hold.
+        </p>
+      </div>
+      <div id="alert" role="alert"></div>
+      <noscript>Enable JavaScript to use this tool.</noscript>
+      <div class="grid">
+        <div class="panel stack">
+          <h2>Weekly series</h2>
+          <label
+            >First date in UTC<input id="date" type="date" value="2027-03-02"
+          /></label>
+          <div class="two">
+            <label
+              >Weeks<input
+                type="number"
+                min="1"
+                max="26"
+                id="weeks"
+                value="8" /></label
+            ><label
+              >Minutes<select id="duration">
+                <option>15</option>
+                <option selected>30</option>
+                <option>45</option>
+                <option>60</option>
+                <option>90</option>
+              </select></label
+            >
+          </div>
+          <div class="split">
+            <h3>Local work hours</h3>
+            <button id="add">+ Zone</button>
+          </div>
+          <div id="people" class="stack"></div>
+          <small
+            >Monday–Friday in each local zone. Enter IANA cities or UTC. No
+            holiday calendar.</small
+          ><button id="go" class="primary">Compare 48 start times</button>
+        </div>
+        <div class="stack panel">
+          <div class="split">
+            <h2 id="headline"></h2>
+            <button id="ics">Save calendar</button>
+          </div>
+          <div id="stats" class="stats"></div>
+          <div class="split">
+            <h3>Half-hour starts · UTC</h3>
+            <small>Higher bars fit more work windows</small>
+          </div>
+          <div id="bars"></div>
+          <div class="split">
+            <button id="best">Choose best fit</button
+            ><label>Inspect a UTC time<select id="slot"></select></label>
+          </div>
+          <div class="scroll" id="table"></div>
+          <small
+            >Orange cells fall outside hours. Local day changes are marked ±1.
+            The export uses one event per week, fixed in UTC.</small
+          >
+        </div>
+      </div>
+      <datalist id="zones"></datalist>
+
+      <footer>
+        <span>Runs on your device · No uploads or analytics</span
+        ><span>Foldframe &nbsp; / &nbsp; MIT</span>
+      </footer>
+    </main>
+  </body>
+</html>
