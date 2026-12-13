@@ -8,7 +8,7 @@ $("zones").innerHTML = ["UTC", ...Intl.supportedValuesOf("timeZone")]
 function add(zone = "UTC") {
   if ($("people").children.length >= 8) return;
   const section = document.createElement("section");
-  section.innerHTML = `<div class="row"><input aria-label="Time zone" value="${esc(zone)}" list="zones"><button aria-label="Remove zone">×</button></div><div class="two"><label>Start<input type="time" value="09:00"></label><label>End<input type="time" value="17:00"></label></div>`;
+  section.innerHTML = `<div class="row"><input aria-label="Time zone" value="${esc(zone)}" list="zones"><button aria-label="Remove zone">×</button></div><div class="two"><label>Start<input type="time" value="09:00"></label><label>End<input type="time" value="18:00"></label></div>`;
   section.querySelector("button").onclick = () => {
     section.remove();
     stale();
